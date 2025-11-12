@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TuneGuessr Screen Concepts</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="funk-sheen" aria-hidden="true"></div>
+    <header class="app-header retro-window">
+      <div class="window-bar">
+        <span class="window-title">TuneGuessr UI Board</span>
+        <div class="window-actions" aria-hidden="true">
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-blue"></span>
+          <span class="dot dot-pink"></span>
+        </div>
+      </div>
+      <p class="header-copy">
+        Retro-funk palette, Windows 95 chrome, and playful audio-focused widgets
+        for every route outlined in PLAN.md. Use the buttons below to preview
+        each standalone screen.
+      </p>
+      <nav class="screen-nav" aria-label="Screen selector">
+        <button class="nav-btn active" data-screen-target="start">Start</button>
+        <button class="nav-btn" data-screen-target="play">Play</button>
+        <button class="nav-btn" data-screen-target="settings">Settings</button>
+        <button class="nav-btn" data-screen-target="tutorial">How&nbsp;To</button>
+        <button class="nav-btn" data-screen-target="stats">Stats</button>
+        <button class="nav-btn" data-screen-target="gameover">Game&nbsp;Over</button>
+      </nav>
+    </header>
+
+    <main class="screens-stage">
+      <!-- Start Screen -->
+      <section class="screen retro-window active" data-screen="start" aria-label="Start screen mockup">
+        <div class="window-bar">
+          <span class="window-title">Start Screen</span>
+        </div>
+        <div class="window-body start-layout">
+          <div class="start-hero">
+            <p class="eyebrow">Funkadelic Challenge</p>
+            <h1>TuneGuessr</h1>
+            <p class="lede">
+              Guess the video game track in as few seconds as possible. Less
+              context means bigger bragging rights.
+            </p>
+            <div class="cta-group">
+              <button class="cta primary">Play A Round</button>
+              <button class="cta ghost">How To Play</button>
+            </div>
+            <div class="quick-links">
+              <button class="linkish">Settings</button>
+              <button class="linkish">Leaderboard</button>
+            </div>
+          </div>
+          <div class="start-card">
+            <div class="playlist-chip placeholder" aria-live="polite">
+              Playlist Source:
+              <span class="placeholder-text" data-placeholder="playlist-name">
+                Video Game OST crate TBD
+              </span>
+            </div>
+            <ul class="selling-points">
+              <li>Wordle-style reveal meter</li>
+              <li>Single tap hints with score penalty</li>
+              <li>Supports keyboard shortcuts</li>
+            </ul>
+            <div class="start-status">
+              <div>
+                <span class="status-label">Daily Streak</span>
+                <span class="status-value">06</span>
+              </div>
+              <div>
+                <span class="status-label">Best Score</span>
+                <span class="status-value">940</span>
+              </div>
+              <div>
+                <span class="status-label">Tracks Mastered</span>
+                <span class="status-value">32</span>
+              </div>
+            </div>
+            <figure class="reference-image">
+              <img src="../assets/img/start.png" alt="Figma reference for start screen" />
+              <figcaption>Reference mock inspiration</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Play Screen -->
+      <section class="screen retro-window" data-screen="play" aria-label="Play screen mockup">
+        <div class="window-bar">
+          <span class="window-title">Main Play</span>
+          <span class="badge accent" data-playback-state>Ready</span>
+        </div>
+        <div class="window-body play-layout">
+          <div class="now-playing">
+            <div class="album-shell placeholder">
+              <span class="placeholder-text" data-placeholder="album-art">
+                Album Art
+              </span>
+            </div>
+            <div class="track-meta">
+              <p class="eyebrow">Now Sampling</p>
+              <h2>
+                <span class="placeholder-text" data-placeholder="track-name"
+                  >Track Title TBD</span
+                >
+              </h2>
+              <p>
+                <span class="placeholder-text" data-placeholder="artist-name"
+                  >Artist / Game</span
+                >
+              </p>
+              <div class="hint-pill">
+                Year Hint:
+                <button class="pill-btn">Reveal (-3 pts)</button>
+              </div>
+            </div>
+          </div>
+          <div class="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+          <div class="controls-grid">
+            <div class="control-card">
+              <p class="label">Playback</p>
+              <div class="button-row">
+                <button class="cta small">Play</button>
+                <button class="cta small">Pause</button>
+                <button class="cta small ghost">Stop</button>
+                <button class="cta small ghost">Replay</button>
+              </div>
+            </div>
+            <div class="control-card">
+              <div class="slider-label">
+                Seconds of Context
+                <span id="seconds-readout">05s</span>
+              </div>
+              <input
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+                id="seconds-control"
+              />
+              <p class="microcopy">
+                Higher risk adds more potential points. Slide with arrow keys or
+                drag.
+              </p>
+            </div>
+            <div class="control-card">
+              <p class="label">Timer</p>
+              <div class="tempo-meter">
+                <div class="tempo-meter-fill" data-tempo-fill></div>
+              </div>
+              <p class="timer-readout" data-countdown>00:10</p>
+            </div>
+          </div>
+          <form class="guess-form">
+            <label for="guess-input">Your Guess</label>
+            <div class="guess-row">
+              <input
+                id="guess-input"
+                type="text"
+                placeholder="Type song or game title"
+              />
+              <button type="button" class="cta primary">Submit</button>
+            </div>
+            <p class="microcopy">
+              Enter to submit. Shift + Enter queues alt answer.
+            </p>
+          </form>
+          <div class="log-panel">
+            <p class="label">Round Log</p>
+            <ul>
+              <li>Attempt 1: ????</li>
+              <li>Attempt 2: ????</li>
+              <li class="placeholder-text" data-placeholder="round-feedback">
+                Awaiting next attempt summary
+              </li>
+            </ul>
+          </div>
+          <figure class="reference-image">
+            <img src="../assets/img/game.png" alt="Figma reference for main game screen" />
+            <figcaption>Reference mock inspiration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section class="screen retro-window" data-screen="settings" aria-label="Settings screen mockup">
+        <div class="window-bar">
+          <span class="window-title">Settings</span>
+          <span class="badge">Auto-save On</span>
+        </div>
+        <div class="window-body settings-layout">
+          <form class="settings-form">
+            <fieldset>
+              <legend>Audio</legend>
+              <label class="stack">
+                Master Volume
+                <input type="range" min="0" max="100" value="75" />
+              </label>
+              <label class="toggle">
+                <input type="checkbox" checked />
+                <span>SFX Enabled</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" />
+                <span>Ambient vinyl crackle</span>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Display & Theme</legend>
+              <label class="toggle">
+                <input type="checkbox" checked />
+                <span>Retro Dark Mode</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" />
+                <span>High Contrast Borders</span>
+              </label>
+              <label class="stack">
+                Accent Palette
+                <div class="swatch-row">
+                  <button type="button" class="swatch active"></button>
+                  <button type="button" class="swatch swatch-berry"></button>
+                  <button type="button" class="swatch swatch-teal"></button>
+                </div>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Difficulty</legend>
+              <label class="toggle">
+                <input type="checkbox" />
+                <span>Pitch Shift (+10 pts)</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" />
+                <span>Speed Boost (+5 pts)</span>
+              </label>
+              <label class="stack">
+                Default Seconds
+                <input type="number" value="5" min="1" max="10" />
+              </label>
+            </fieldset>
+            <div class="settings-actions">
+              <button class="cta primary" type="button">Save</button>
+              <button class="cta ghost" type="button">Reset</button>
+            </div>
+          </form>
+          <figure class="reference-image">
+            <img src="../assets/img/settings.png" alt="Figma reference for settings screen" />
+            <figcaption>Reference mock inspiration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Tutorial Screen -->
+      <section class="screen retro-window" data-screen="tutorial" aria-label="Tutorial screen mockup">
+        <div class="window-bar">
+          <span class="window-title">How To Play</span>
+        </div>
+        <div class="window-body tutorial-layout">
+          <ol class="howto-steps">
+            <li>
+              <h3>1. Dial Your Context</h3>
+              <p>Select 1&ndash;10 seconds of audio. Less audio equals higher score potential.</p>
+            </li>
+            <li>
+              <h3>2. Listen &amp; Loop</h3>
+              <p>Scrub, replay, or pause whenever you want. Visualizer pulses mirror audio.</p>
+            </li>
+            <li>
+              <h3>3. Guess The Track</h3>
+              <p>Submit song or game title. Keyboard shortcuts keep the flow fast.</p>
+            </li>
+            <li>
+              <h3>4. Optional Hint</h3>
+              <p>Peek at the release year once per round for a small point penalty.</p>
+            </li>
+            <li>
+              <h3>5. Score &amp; Save</h3>
+              <p>Results funnel into the local leaderboard and streak tracker.</p>
+            </li>
+          </ol>
+          <div class="tutorial-panels">
+            <article class="info-card">
+              <h4>Scoring Breakdown</h4>
+              <ul>
+                <li>Base: <strong>floor(100 / seconds)</strong></li>
+                <li>Hint penalty: <strong>-3 pts</strong></li>
+                <li>Hard-mode: <strong>+5 to +10 pts</strong></li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h4>Controls</h4>
+              <ul>
+                <li><code>Space</code> &mdash; Play/Pause</li>
+                <li><code>Enter</code> &mdash; Submit Guess</li>
+                <li><code>H</code> &mdash; Toggle Hint</li>
+              </ul>
+            </article>
+            <article class="info-card placeholder">
+              <h4 data-placeholder="tutorial-media">Future Mini Clip</h4>
+              <p>
+                Space reserved for looping GIF or sprite sheet that demos input
+                flow.
+              </p>
+            </article>
+          </div>
+          <figure class="reference-image">
+            <img src="../assets/img/tutorial.png" alt="Figma reference for tutorial screen" />
+            <figcaption>Reference mock inspiration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Stats Screen -->
+      <section class="screen retro-window" data-screen="stats" aria-label="Stats and leaderboard screen mockup">
+        <div class="window-bar">
+          <span class="window-title">Stats & Leaderboard</span>
+        </div>
+        <div class="window-body stats-layout">
+          <div class="stats-summary">
+            <div>
+              <p class="label">Games Played</p>
+              <p class="stat-value">54</p>
+            </div>
+            <div>
+              <p class="label">Win Rate</p>
+              <p class="stat-value">78%</p>
+            </div>
+            <div>
+              <p class="label">Best Score</p>
+              <p class="stat-value">970</p>
+            </div>
+            <div>
+              <p class="label">Avg Time</p>
+              <p class="stat-value">07s</p>
+            </div>
+          </div>
+          <div class="leaderboard">
+            <h3>Local Leaderboard</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th>Score</th>
+                  <th>Seconds Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td class="placeholder-text" data-placeholder="top-player">???</td>
+                  <td>980</td>
+                  <td>2s</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Axel</td>
+                  <td>920</td>
+                  <td>3s</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Vera</td>
+                  <td>870</td>
+                  <td>4s</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Nightwave</td>
+                  <td>810</td>
+                  <td>6s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="chart-card placeholder">
+            <h3 data-placeholder="chart">Performance Chart Placeholder</h3>
+            <p>Area reserved for sparkline or histogram of last 10 rounds.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Screen -->
+      <section class="screen retro-window" data-screen="gameover" aria-label="Game over screen mockup">
+        <div class="window-bar">
+          <span class="window-title">Game Over</span>
+        </div>
+        <div class="window-body gameover-layout">
+          <div class="score-card">
+            <p class="eyebrow">Round Complete</p>
+            <p class="score-big">860 pts</p>
+            <p class="score-detail">
+              Correct! You nailed it in
+              <strong class="placeholder-text" data-placeholder="seconds-finished">??s</strong>
+              using <strong>1</strong> hint.
+            </p>
+          </div>
+          <form class="save-form">
+            <label for="player-name">Save To Leaderboard</label>
+            <input id="player-name" type="text" placeholder="Enter name or initials" />
+            <div class="button-row">
+              <button type="button" class="cta primary">Save Score</button>
+              <button type="button" class="cta ghost">Skip</button>
+            </div>
+          </form>
+          <div class="action-stack">
+            <button class="cta primary">Play Again</button>
+            <button class="cta ghost">Return Home</button>
+          </div>
+          <div class="round-recap placeholder">
+            <p data-placeholder="round-recap">Round recap clip placeholder</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./screens.js"></script>
+  </body>
+</html>
